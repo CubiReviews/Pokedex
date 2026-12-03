@@ -16,16 +16,17 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             text-align: center;
             margin: 0;
-            padding: 8px;
+            padding: 10px;
             color: white;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 8px;
         }
         h1 {
-            margin: 0 0 4px 0;
-            font-size: 18px;
+            margin: 0;
+            font-size: clamp(18px, 4.8vw, 24px);
             text-transform: uppercase;
             letter-spacing: 2px;
             text-shadow: 2px 2px 0px #8b0000;
@@ -33,10 +34,10 @@
         .screen {
             background: #98cb98;
             border: 5px solid #232323;
-            border-radius: 12px;
-            padding: 6px;
+            border-radius: 14px;
+            padding: 8px;
             width: 100%;
-            max-width: 340px;
+            max-width: min(95vw, 430px);
             margin: 0 auto;
             color: #111;
             box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
@@ -46,25 +47,27 @@
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            height: 430px;
+            min-height: 410px;
+            max-height: 68vh;
         }
         .header-line {
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-weight: bold;
-            font-size: 11px;
+            font-size: clamp(12px, 3.2vw, 14px);
             color: #2b4c2b;
             border-bottom: 2px dotted #4a7c4a;
-            padding-bottom: 3px;
-            gap: 4px;
+            padding-bottom: 4px;
+            gap: 6px;
+            flex-shrink: 0;
         }
         .header-badge {
             background: #2b4c2b;
             color: #98cb98;
             border-radius: 4px;
-            padding: 1px 5px;
-            font-size: 10px;
+            padding: 2px 6px;
+            font-size: clamp(10px, 2.7vw, 12px);
         }
 
         /* Detail-Ansicht */
@@ -74,19 +77,20 @@
             justify-content: space-between;
             height: 100%;
             overflow-y: auto;
+            gap: 6px;
+            padding-top: 4px;
         }
         .top-info {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 4px;
+            gap: 10px;
         }
         .img-container {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: clamp(104px, 28vw, 128px);
+            height: clamp(104px, 28vw, 128px);
             background: #a8dba8;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 2px solid #3b663b;
             display: flex;
             align-items: center;
@@ -94,21 +98,22 @@
             flex-shrink: 0;
         }
         .pokemon-img {
-            width: 90px;
-            height: 90px;
+            width: 92%;
+            height: 92%;
+            object-fit: contain;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
         }
         .sound-btn {
             position: absolute;
-            bottom: 2px;
-            right: 2px;
+            bottom: 3px;
+            right: 3px;
             background: #ffcc00;
             border: 1px solid #b38600;
             border-radius: 50%;
-            width: 26px;
-            height: 26px;
-            font-size: 11px;
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -124,31 +129,33 @@
             min-width: 0;
         }
         .name {
-            font-size: 19px;
+            font-size: clamp(20px, 5.5vw, 26px);
             font-weight: bold;
-            margin: 0 0 3px 0;
+            margin: 0 0 4px 0;
             text-transform: capitalize;
             line-height: 1.1;
         }
         .sub-meta {
-            font-size: 10px;
+            font-size: clamp(11px, 3vw, 13px);
             font-weight: bold;
             color: #2b4c2b;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
         .types {
             margin-bottom: 2px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
         }
         .badge {
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            padding: 2px 6px;
+            padding: 3px 7px;
             border-radius: 6px;
-            font-size: 10px;
+            font-size: clamp(11px, 2.9vw, 12px);
             font-weight: bold;
             color: white;
-            margin-right: 3px;
             text-transform: uppercase;
         }
 
@@ -177,23 +184,22 @@
             background: rgba(255, 255, 255, 0.25);
             border: 1px solid #3b663b;
             border-radius: 6px;
-            padding: 5px 6px;
-            margin-top: 5px;
+            padding: 6px 8px;
             text-align: left;
             color: #111;
         }
         .data-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             font-weight: bold;
-            font-size: 11px;
+            font-size: clamp(12px, 3.2vw, 14px);
             border-bottom: 1px dashed #4a7c4a;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
         }
         .flavor-text {
-            font-size: 12px;
-            line-height: 1.3;
+            font-size: clamp(13px, 3.5vw, 15px);
+            line-height: 1.32;
             margin-top: 3px;
             font-style: italic;
             font-weight: 500;
@@ -204,28 +210,27 @@
             background: rgba(0, 0, 0, 0.05);
             border: 1px solid #4a7c4a;
             border-radius: 6px;
-            padding: 5px;
-            margin-top: 5px;
+            padding: 6px;
             text-align: left;
         }
         .moves-title {
-            font-size: 10px;
+            font-size: clamp(11px, 2.9vw, 12px);
             font-weight: bold;
             color: #2b4c2b;
             text-transform: uppercase;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
         .moves-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4px;
+            gap: 5px;
         }
         .move-tag {
             background: rgba(43, 76, 43, 0.15);
             border: 1px solid #4a7c4a;
-            border-radius: 4px;
-            padding: 3px 4px;
-            font-size: 10px;
+            border-radius: 5px;
+            padding: 4px 6px;
+            font-size: clamp(11px, 3vw, 13px);
             font-weight: bold;
             text-align: center;
             color: #111;
@@ -238,16 +243,16 @@
         .evo-container {
             background: rgba(0, 0, 0, 0.08);
             border-radius: 6px;
-            padding: 5px;
-            margin-top: 5px;
+            padding: 6px;
             border: 1px solid #4a7c4a;
+            flex-shrink: 0;
         }
         .evo-title {
-            font-size: 9px;
+            font-size: clamp(10px, 2.8vw, 12px);
             font-weight: bold;
             color: #2b4c2b;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .evo-chain {
             display: flex;
@@ -255,16 +260,16 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
-            min-height: 36px;
-            font-size: 11px;
+            min-height: 44px;
+            font-size: clamp(12px, 3.2vw, 14px);
             font-weight: bold;
         }
         .evo-step {
             display: flex;
             align-items: center;
             cursor: pointer;
-            padding: 2px 4px;
-            border-radius: 4px;
+            padding: 3px 5px;
+            border-radius: 5px;
             background: rgba(255, 255, 255, 0.4);
             border: 1px solid #3b663b;
         }
@@ -274,8 +279,9 @@
             color: #98cb98;
         }
         .evo-img {
-            width: 32px;
-            height: 32px;
+            width: clamp(38px, 10vw, 48px);
+            height: clamp(38px, 10vw, 48px);
+            object-fit: contain;
             image-rendering: pixelated;
         }
 
@@ -293,22 +299,23 @@
             justify-content: space-between;
             align-items: center;
             gap: 6px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
         }
         .open-filter-btn {
             background: #2b4c2b;
             color: #98cb98;
             border: 2px solid #172b17;
             border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 11px;
+            padding: 7px 11px;
+            font-size: clamp(12px, 3.2vw, 14px);
             font-weight: bold;
             cursor: pointer;
             box-shadow: none;
             flex-shrink: 0;
         }
         .filter-summary {
-            font-size: 10px;
+            font-size: clamp(11px, 3vw, 13px);
             font-weight: bold;
             color: #2b4c2b;
             text-align: right;
@@ -327,13 +334,14 @@
             align-items: center;
             justify-content: space-between;
             background: rgba(255, 255, 255, 0.32);
-            margin-bottom: 4px;
-            padding: 4px 8px;
-            border-radius: 6px;
+            margin-bottom: 5px;
+            padding: 5px 8px;
+            border-radius: 7px;
             cursor: pointer;
             border: 1px solid #4a7c4a;
             font-weight: bold;
-            font-size: 11px;
+            font-size: clamp(12px, 3.4vw, 15px);
+            gap: 6px;
         }
         .list-item:active {
             background: #2b4c2b;
@@ -342,7 +350,7 @@
         .list-left {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             min-width: 0;
         }
         .list-name {
@@ -351,8 +359,9 @@
             text-overflow: ellipsis;
         }
         .list-img {
-            width: 28px;
-            height: 28px;
+            width: clamp(34px, 9.5vw, 44px);
+            height: clamp(34px, 9.5vw, 44px);
+            object-fit: contain;
             image-rendering: pixelated;
             flex-shrink: 0;
         }
@@ -380,7 +389,7 @@
             margin-bottom: 7px;
         }
         .filter-section-title {
-            font-size: 11px;
+            font-size: clamp(12px, 3.2vw, 14px);
             font-weight: bold;
             color: #2b4c2b;
             text-transform: uppercase;
@@ -392,23 +401,23 @@
         .picto-grid-types {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 4px;
+            gap: 5px;
         }
         .picto-grid-regions {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 4px;
+            gap: 5px;
         }
         .picto-grid-gens {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 4px;
+            gap: 5px;
         }
         .picto-tile {
             background: rgba(255, 255, 255, 0.45);
             border: 2px solid #4a7c4a;
-            border-radius: 7px;
-            padding: 5px 3px;
+            border-radius: 8px;
+            padding: 6px 4px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -417,20 +426,20 @@
             gap: 2px;
             color: #111;
             font-weight: bold;
-            min-height: 44px;
+            min-height: 48px;
         }
         .picto-tile .icon {
-            font-size: 15px;
+            font-size: clamp(16px, 4.2vw, 20px);
             line-height: 1.1;
         }
         .picto-tile .roman {
-            font-size: 13px;
+            font-size: clamp(14px, 3.8vw, 17px);
             font-weight: 800;
             line-height: 1.1;
         }
         .picto-tile .label {
-            font-size: 9px;
-            line-height: 1.1;
+            font-size: clamp(10px, 2.7vw, 12px);
+            line-height: 1.15;
             text-align: center;
         }
         .picto-tile.selected {
@@ -451,9 +460,9 @@
             border: 2px solid #4a7c4a;
             border-radius: 10px;
             color: #111;
-            font-size: 12px;
+            font-size: clamp(12px, 3.3vw, 14px);
             font-weight: bold;
-            padding: 9px 6px;
+            padding: 10px 6px;
             cursor: pointer;
             box-shadow: none;
         }
@@ -462,32 +471,31 @@
             border: 2px solid #162916;
             border-radius: 10px;
             color: #98cb98;
-            font-size: 12px;
+            font-size: clamp(12px, 3.4vw, 15px);
             font-weight: bold;
-            padding: 9px 8px;
+            padding: 10px 8px;
             cursor: pointer;
             box-shadow: none;
         }
 
         /* Buttons unten */
         .controls {
-            margin-top: 6px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 8px;
             width: 100%;
-            max-width: 340px;
-            margin-left: auto;
-            margin-right: auto;
+            max-width: min(95vw, 430px);
+            margin: 0 auto;
+            flex-shrink: 0;
         }
         button.nav-btn {
             background-color: #ffcc00;
             border: 3px solid #b38600;
-            border-radius: 10px;
+            border-radius: 11px;
             color: #222;
-            font-size: 12px;
+            font-size: clamp(13px, 3.6vw, 15px);
             font-weight: bold;
-            padding: 8px 4px;
+            padding: 10px 6px;
             cursor: pointer;
             box-shadow: 0 3px 0px #806300;
         }
@@ -618,7 +626,7 @@
         const MAX_POKEMON = 1025;
         let currentId = 1;
         let activeFetchToken = 0;
-        let viewMode = 'detail'; // 'detail' | 'list' | 'filter'
+        let viewMode = 'detail';
         let currentCryUrl = "";
         let catalogLoaded = false;
         let allCatalogEntries = [];
