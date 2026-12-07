@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Pokédex DX</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #dc0a2d;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+            color: #111;
+        }
+        body {
+            padding: 5px;
+        }
+        .app-shell {
+            width: 100%;
+            height: 100%;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+        }
+        .screen {
+            background: #98cb98;
+            border: 3px solid #232323;
+            border-radius: 10px;
+            padding: 5px 6px;
+            width: 100%;
+            -webkit-flex: 1 1 auto;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 5px;
+        }
+        .header-line {
+            display: -webkit-flex;
+            display: flex;
+            -webkit-justify-content: space-between;
+            justify-content: space-between;
+            -webkit-align-items: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: #2b4c2b;
+            border-bottom: 2px dotted #4a7c4a;
+            padding-bottom: 3px;
+            margin-bottom: 5px;
+        }
+        .header-badge {
+            background: #2b4c2b;
+            color: #98cb98;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 10px;
+        }
+
+        /* Detail-Ansicht: Block-/Tabellen-Layout fuer aelteres Safari */
+        .top-info {
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        .img-container {
+            position: relative;
+            float: left;
+            width: 88px;
+            height: 88px;
+            margin-right: 8px;
+            background: #a8dba8;
+            border-radius: 8px;
+            border: 2px solid #3b663b;
+            text-align: center;
+            line-height: 84px;
+        }
+        .pokemon-img {
+            max-width: 80px;
+            max-height: 80px;
+            vertical-align: middle;
+            image-rendering: pixelated;
+        }
+        .sound-btn {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: #ffcc00;
+            border: 1px solid #806300;
+            border-radius: 14px;
+            width: 26px;
+            height: 26px;
+            font-size: 12px;
+            line-height: 22px;
+            padding: 0;
+            color: #111;
+        }
+        .meta-info {
+            text-align: left;
+            overflow: hidden;
+        }
+        .name {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 2px;
+            text-transform: capitalize;
+            word-break: break-word;
+        }
+        .sub-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2b4c2b;
+            margin-bottom: 4px;
+        }
+        .types {
+            line-height: 1.3;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            margin-right: 3px;
+            margin-bottom: 2px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .type-feuer, .type-fire { background-color: #F08030; }
+        .type-wasser, .type-water { background-color: #6890F0; }
+        .type-pflanze, .type-grass { background-color: #78C850; }
+        .type-gift, .type-poison { background-color: #A040A0; }
+        .type-normal { background-color: #A8A878; }
+        .type-elektro, .type-electric { background-color: #F8D030; color: #222; }
+        .type-flug, .type-flying { background-color: #A890F0; }
+        .type-käfer, .type-bug { background-color: #A8B820; }
+        .type-boden, .type-ground { background-color: #E0C068; color: #222; }
+        .type-gestein, .type-rock { background-color: #B8A038; }
+        .type-psycho, .type-psychic { background-color: #F85888; }
+        .type-geist, .type-ghost { background-color: #705898; }
+        .type-drache, .type-dragon { background-color: #7038F8; }
+        .type-eis, .type-ice { background-color: #98D8D8; color: #222; }
+        .type-kampf, .type-fighting { background-color: #C03028; }
+        .type-unlicht, .type-dark { background-color: #705848; }
+        .type-stahl, .type-steel { background-color: #B8B8D0; color: #222; }
+        .type-fee, .type-fairy { background-color: #EE99AC; color: #222; }
+
+        .info-box, .moves-box, .evo-container {
+            background: rgba(255, 255, 255, 0.28);
+            border: 1px solid #3b663b;
+            border-radius: 6px;
+            padding: 4px 6px;
+            margin-bottom: 5px;
+            text-align: left;
+            clear: both;
+        }
+        .data-row {
+            overflow: hidden;
+            font-weight: 700;
+            font-size: 11px;
+            border-bottom: 1px dashed #4a7c4a;
+            padding-bottom: 2px;
+            margin-bottom: 3px;
+        }
+        .stat-left { float: left; }
+        .stat-right { float: right; }
+        .flavor-text {
+            font-size: 11px;
+            line-height: 1.25;
+            font-style: italic;
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #2b4c2b;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .moves-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 3px;
+        }
+        .moves-table td {
+            width: 50%;
+            background: rgba(43, 76, 43, 0.14);
+            border: 1px solid #4a7c4a;
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .evo-chain {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .evo-step {
+            display: inline-block;
+            vertical-align: middle;
+            padding: 2px 4px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid #3b663b;
+            margin: 1px 2px;
+        }
+        .evo-step.active {
+            background: #2b4c2b;
+            color: #98cb98;
+        }
+        .evo-img {
+            width: 32px;
+            height: 32px;
+            vertical-align: middle;
+            image-rendering: pixelated;
+        }
+        .evo-arrow {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 1px;
+            font-size: 11px;
+        }
+
+        /* Listen- & Filter-Ansichten */
+        .list-view, .filter-page {
+            display: none;
+            text-align: left;
+        }
+        .list-top-bar {
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        .open-filter-btn {
+            float: left;
+            background: #2b4c2b;
+            color: #98cb98;
+            border: 1px solid #172b17;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .filter-summary {
+            float: right;
+            font-size: 11px;
+            font-weight: 700;
+            color: #2b4c2b;
+            line-height: 22px;
+        }
+        .list-item {
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.35);
+            margin-bottom: 4px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #4a7c4a;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .list-left {
+            float: left;
+        }
+        .list-img {
+            width: 28px;
+            height: 28px;
+            vertical-align: middle;
+            margin-right: 5px;
+            image-rendering: pixelated;
+        }
+        .list-right {
+            float: right;
+            margin-top: 4px;
+        }
+
+        .filter-section {
+            background: rgba(255, 255, 255, 0.28);
+            border: 1px solid #3b663b;
+            border-radius: 6px;
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+        .picto-grid {
+            text-align: center;
+        }
+        .picto-tile {
+            display: inline-block;
+            width: 31%;
+            margin: 1%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid #4a7c4a;
+            border-radius: 6px;
+            padding: 4px 2px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            vertical-align: top;
+        }
+        .picto-icon {
+            display: block;
+            font-size: 14px;
+            line-height: 1.15;
+            margin-bottom: 1px;
+        }
+        .picto-tile.selected {
+            background: #2b4c2b;
+            color: #98cb98;
+        }
+        .action-row {
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .reset-btn, .apply-btn {
+            width: 48%;
+            border-radius: 7px;
+            padding: 7px 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .reset-btn {
+            float: left;
+            background: #e2e8e2;
+            border: 1px solid #4a7c4a;
+            color: #111;
+        }
+        .apply-btn {
+            float: right;
+            background: #2b4c2b;
+            border: 1px solid #162916;
+            color: #98cb98;
+        }
+
+        /* Untere Steuerungstasten */
+        .controls {
+            width: 100%;
+            -webkit-flex-shrink: 0;
+            flex-shrink: 0;
+        }
+        .ctrl-row {
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        .ctrl-row:last-child {
+            margin-bottom: 0;
+        }
+        button.nav-btn {
+            width: 49%;
+            background-color: #ffcc00;
+            border: 2px solid #b38600;
+            border-radius: 8px;
+            color: #222;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 4px;
+        }
+        button.btn-left { float: left; }
+        button.btn-right { float: right; }
+        button.random-btn {
+            background-color: #ff5555;
+            border-color: #990000;
+            color: #fff;
+        }
+        button.list-btn {
+            background-color: #4CAF50;
+            border-color: #2e6d32;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div class="screen" id="screen-scroll">
+            <div class="header-line">
+                <span id="poke-id">#001</span>
+                <span id="poke-gen-reg">GEN I · KANTO</span>
+                <span class="header-badge" id="net-status">ONLINE</span>
+            </div>
+
+            <div id="detail-view">
+                <div class="top-info">
+                    <div class="img-container">
+                        <img id="poke-img" class="pokemon-img" src="" alt="Pokemon">
+                        <button class="sound-btn" id="cry-btn" onclick="playCry()" title="Ruf">🔊</button>
+                    </div>
+                    <div class="meta-info">
+                        <div class="name" id="poke-name">Lade...</div>
+                        <div class="sub-meta" id="poke-region-label">Region: -</div>
+                        <div class="types" id="poke-types"></div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="data-row">
+                        <span class="stat-left" id="poke-height">Größe: -</span>
+                        <span class="stat-right" id="poke-weight">Gewicht: -</span>
+                    </div>
+                    <div class="flavor-text" id="poke-flavor">Lade Beschreibung...</div>
+                </div>
+
+                <div class="moves-box">
+                    <div class="section-label">Attacken</div>
+                    <table class="moves-table" id="poke-moves">
+                        <tr><td>Lade...</td><td>-</td></tr>
+                    </table>
+                </div>
+
+                <div class="evo-container">
+                    <div class="section-label">Entwicklungsreihe</div>
+                    <div class="evo-chain" id="poke-evo">Lade...</div>
+                </div>
+            </div>
+
+            <div class="list-view" id="list-view">
+                <div class="list-top-bar">
+                    <button class="open-filter-btn" onclick="openFilterPage()">FILTER</button>
+                    <div class="filter-summary" id="filter-summary">Lade Katalog...</div>
+                </div>
+                <div id="list-scroll"></div>
+            </div>
+
+            <div class="filter-page" id="filter-page">
+                <div class="filter-section">
+                    <div class="section-label">1. Typen</div>
+                    <div class="picto-grid" id="type-grid"></div>
+                </div>
+                <div class="filter-section">
+                    <div class="section-label">2. Regionen</div>
+                    <div class="picto-grid" id="region-grid"></div>
+                </div>
+                <div class="filter-section">
+                    <div class="section-label">3. Generationen</div>
+                    <div class="picto-grid" id="gen-grid"></div>
+                </div>
+                <div class="action-row">
+                    <button class="reset-btn" onclick="resetFilters()">Zurücksetzen</button>
+                    <button class="apply-btn" onclick="applyFilters()">Anwenden</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="ctrl-row">
+                <button class="nav-btn btn-left" onclick="prevPokemon()">◄ ZURÜCK</button>
+                <button class="nav-btn btn-right" onclick="nextPokemon()">WEITER ►</button>
+            </div>
+            <div class="ctrl-row">
+                <button class="nav-btn random-btn btn-left" onclick="randomPokemon()">🎲 ZUFALL</button>
+                <button class="nav-btn list-btn btn-right" id="toggle-btn" onclick="toggleView()">📜 LISTE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var MAX_POKEMON = 1025;
+        var currentId = 1;
+        var fetchSeq = 0;
+        var viewMode = 'detail';
+        var cryUrls = [];
+        var catalogData = null;
+        var moveNameCache = {};
+        var typeIdCache = {};
+        var selectedType = '';
+        var selectedRegion = '';
+        var selectedGen = '';
+
+        var typeLabels = {
+            normal: { label: 'Normal', icon: '⚪' },
+            fire: { label: 'Feuer', icon: '🔥' },
+            water: { label: 'Wasser', icon: '💧' },
+            grass: { label: 'Pflanze', icon: '🌿' },
+            electric: { label: 'Elektro', icon: '⚡' },
+            ice: { label: 'Eis', icon: '❄️' },
+            fighting: { label: 'Kampf', icon: '🥊' },
+            poison: { label: 'Gift', icon: '☠️' },
+            ground: { label: 'Boden', icon: '🏜️' },
+            flying: { label: 'Flug', icon: '🕊️' },
+            psychic: { label: 'Psycho', icon: '🔮' },
+            bug: { label: 'Käfer', icon: '🐛' },
+            rock: { label: 'Gestein', icon: '🪨' },
+            ghost: { label: 'Geist', icon: '👻' },
+            dragon: { label: 'Drache', icon: '🐉' },
+            dark: { label: 'Unlicht', icon: '🌙' },
+            steel: { label: 'Stahl', icon: '⚙️' },
+            fairy: { label: 'Fee', icon: '✨' }
+        };
+
+        var regions = [
+            { key: 'kanto', label: 'Kanto', icon: '🌋' },
+            { key: 'johto', label: 'Johto', icon: '⛩️' },
+            { key: 'hoenn', label: 'Hoenn', icon: '🌊' },
+            { key: 'sinnoh', label: 'Sinnoh', icon: '🏔️' },
+            { key: 'unova', label: 'Einall', icon: '🏙️' },
+            { key: 'kalos', label: 'Kalos', icon: '🗼' },
+            { key: 'alola', label: 'Alola', icon: '🌺' },
+            { key: 'galar', label: 'Galar', icon: '👑' },
+            { key: 'paldea', label: 'Paldea', icon: '☀️' }
+        ];
+
+        var gens = {
+            1: { r: 'I', regKey: 'kanto', regName: 'Kanto' },
+            2: { r: 'II', regKey: 'johto', regName: 'Johto' },
+            3: { r: 'III', regKey: 'hoenn', regName: 'Hoenn' },
+            4: { r: 'IV', regKey: 'sinnoh', regName: 'Sinnoh' },
+            5: { r: 'V', regKey: 'unova', regName: 'Einall' },
+            6: { r: 'VI', regKey: 'kalos', regName: 'Kalos' },
+            7: { r: 'VII', regKey: 'alola', regName: 'Alola' },
+            8: { r: 'VIII', regKey: 'galar', regName: 'Galar' },
+            9: { r: 'IX', regKey: 'paldea', regName: 'Paldea' }
+        };
+
+        function pad3(n) {
+            var s = String(n);
+            while (s.length < 3) s = '0' + s;
+            return s;
+        }
+
+        function getGen(id) {
+            if (id <= 151) return 1;
+            if (id <= 251) return 2;
+            if (id <= 386) return 3;
+            if (id <= 493) return 4;
+            if (id <= 649) return 5;
+            if (id <= 721) return 6;
+            if (id <= 809) return 7;
+            if (id <= 905) return 8;
+            return 9;
+        }
+
+        function idFromUrl(url) {
+            var parts = String(url || '').split('/');
+            for (var i = parts.length - 1; i >= 0; i--) {
+                if (parts[i]) return parseInt(parts[i], 10);
+            }
+            return NaN;
+        }
+
+        function updateNetBadge() {
+            var el = document.getElementById('net-status');
+            if (el) el.innerText = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'OFFLINE' : 'ONLINE';
+        }
+
+        function xhrJson(url, cb) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, true);
+                xhr.timeout = 8000;
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            try {
+                                cb(null, JSON.parse(xhr.responseText));
+                            } catch (e) {
+                                cb(e);
+                            }
+                        } else {
+                            cb(new Error('HTTP ' + xhr.status));
+                        }
+                    }
+                };
+                xhr.ontimeout = function () { cb(new Error('timeout')); };
+                xhr.onerror = function () { cb(new Error('network')); };
+                xhr.send();
+            } catch (err) {
+                cb(err);
+            }
+        }
+
+        function updateHeader(id) {
+            var g = getGen(id);
+            var meta = gens[g] || { r: '?', regName: 'Unbekannt' };
+            document.getElementById('poke-id').innerText = '#' + pad3(id);
+            document.getElementById('poke-gen-reg').innerText = 'GEN ' + meta.r + ' · ' + meta.regName.toUpperCase();
+            document.getElementById('poke-region-label').innerText = 'Region: ' + meta.regName + ' (Gen ' + meta.r + ')';
+        }
+
+        function renderMovesSimple(movesArr, seq) {
+            var list = (movesArr || []).slice(0, 6).map(function (m) {
+                return {
+                    fallback: (m.move && m.move.name ? m.move.name : '').replace(/-/g, ' '),
+                    url: (m.move && m.move.url) ? m.move.url : ''
+                };
+            }).filter(function (item) {
+                return item.fallback || item.url;
+            });
+
+            if (!list.length) {
+                document.getElementById('poke-moves').innerHTML = '<tr><td>Keine Attacken</td><td>-</td></tr>';
+                return;
+            }
+
+            var labels = [];
+            for (var i = 0; i < list.length; i++) {
+                labels.push(moveNameCache[list[i].url] || list[i].fallback);
+            }
+
+            function drawTable() {
+                if (seq !== fetchSeq) return;
+                var html = '';
+                for (var k = 0; k < labels.length; k += 2) {
+                    var a = labels[k] || '-';
+                    var b = labels[k + 1] || '-';
+                    html += '<tr><td>' + a + '</td><td>' + b + '</td></tr>';
+                }
+                document.getElementById('poke-moves').innerHTML = html;
+            }
+
+            drawTable();
+
+            var idx = 0;
+            function loadNextMove() {
+                if (seq !== fetchSeq || idx >= list.length) {
+                    drawTable();
+                    return;
+                }
+                var current = list[idx];
+                if (!current.url || moveNameCache[current.url]) {
+                    if (current.url && moveNameCache[current.url]) {
+                        labels[idx] = moveNameCache[current.url];
+                    }
+                    idx++;
+                    loadNextMove();
+                    return;
+                }
+
+                xhrJson(current.url, function (err, moveData) {
+                    if (seq !== fetchSeq) return;
+                    if (!err && moveData && moveData.names) {
+                        for (var j = 0; j < moveData.names.length; j++) {
+                            if (moveData.names[j].language && moveData.names[j].language.name === 'de') {
+                                moveNameCache[current.url] = moveData.names[j].name;
+                                labels[idx] = moveData.names[j].name;
+                                break;
+                            }
+                        }
+                    }
+                    drawTable();
+                    idx++;
+                    loadNextMove();
+                });
+            }
+
+            loadNextMove();
+        }
+
+        function renderEvo(chain) {
+            var ids = [];
+            function walk(node) {
+                if (!node || !node.species) return;
+                var id = idFromUrl(node.species.url);
+                if (id >= 1 && id <= MAX_POKEMON && ids.indexOf(id) === -1) ids.push(id);
+                var nexts = node.evolves_to || [];
+                for (var i = 0; i < nexts.length; i++) walk(nexts[i]);
+            }
+            walk(chain);
+            if (ids.length <= 1) {
+                document.getElementById('poke-evo').innerText = 'Keine Entwicklung';
+                return;
+            }
+            var html = '';
+            for (var i = 0; i < ids.length; i++) {
+                var pid = ids[i];
+                var cls = pid === currentId ? 'evo-step active' : 'evo-step';
+                html += '<span class="' + cls + '" onclick="goToPokemon(' + pid + ')">';
+                html += '<img class="evo-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + pid + '.png" alt="#' + pid + '">';
+                html += '</span>';
+                if (i < ids.length - 1) html += '<span class="evo-arrow">➔</span>';
+            }
+            document.getElementById('poke-evo').innerHTML = html;
+        }
+
+        function fetchPokemon(id) {
+            var seq = ++fetchSeq;
+            updateNetBadge();
+            updateHeader(id);
+            document.getElementById('poke-name').innerText = 'Lade...';
+            document.getElementById('poke-types').innerHTML = '';
+            document.getElementById('poke-height').innerText = 'Größe: -';
+            document.getElementById('poke-weight').innerText = 'Gewicht: -';
+            document.getElementById('poke-flavor').innerText = 'Lade Beschreibung...';
+            document.getElementById('poke-moves').innerHTML = '<tr><td>Lade...</td><td>-</td></tr>';
+            document.getElementById('poke-evo').innerText = 'Lade...';
+            document.getElementById('poke-img').src = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + id + '.png';
+
+            cryUrls = [
+                'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/' + id + '.ogg',
+                'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/' + id + '.ogg'
+            ];
+
+            xhrJson('https://pokeapi.co/api/v2/pokemon/' + id, function (err, data) {
+                if (seq !== fetchSeq) return;
+                if (err || !data) {
+                    document.getElementById('poke-name').innerText = 'Keine Verbindung';
+                    document.getElementById('poke-flavor').innerText = 'Daten konnten nicht geladen werden.';
+                    document.getElementById('poke-moves').innerHTML = '<tr><td>-</td><td>-</td></tr>';
+                    document.getElementById('poke-evo').innerText = '-';
+                    return;
+                }
+
+                document.getElementById('poke-name').innerText = (data.name || '').replace(/-/g, ' ');
+                document.getElementById('poke-height').innerText = 'Größe: ' + ((data.height || 0) / 10).toFixed(1) + ' m';
+                document.getElementById('poke-weight').innerText = 'Gewicht: ' + ((data.weight || 0) / 10).toFixed(1) + ' kg';
+
+                var badges = '';
+                var tList = data.types || [];
+                for (var i = 0; i < tList.length; i++) {
+                    var eng = tList[i].type.name;
+                    var tInfo = typeLabels[eng];
+                    var deLabel = tInfo ? (tInfo.icon ? tInfo.icon + ' ' + tInfo.label : tInfo.label) : eng;
+                    badges += '<span class="badge type-' + eng + '">' + deLabel + '</span>';
+                }
+                document.getElementById('poke-types').innerHTML = badges;
+
+                renderMovesSimple(data.moves, seq);
+
+                var spUrl = (data.species && data.species.url) ? data.species.url : ('https://pokeapi.co/api/v2/pokemon-species/' + id);
+                xhrJson(spUrl, function (spErr, spData) {
+                    if (seq !== fetchSeq || spErr || !spData) return;
+                    var names = spData.names || [];
+                    for (var j = 0; j < names.length; j++) {
+                        if (names[j].language && names[j].language.name === 'de') {
+                            document.getElementById('poke-name').innerText = names[j].name;
+                            break;
+                        }
+                    }
+                    var flavors = spData.flavor_text_entries || [];
+                    var lastDe = null;
+                    for (var k = 0; k < flavors.length; k++) {
+                        if (flavors[k].language && flavors[k].language.name === 'de') {
+                            lastDe = flavors[k].flavor_text;
+                        }
+                    }
+                    if (lastDe) {
+                        var clean = lastDe.replace(/[\f\n\r]+/g, ' ').replace(/\s+/g, ' ');
+                        document.getElementById('poke-flavor').innerText = '"' + clean + '"';
+                    } else {
+                        document.getElementById('poke-flavor').innerText = 'Keine deutsche Beschreibung verfügbar.';
+                    }
+
+                    if (spData.evolution_chain && spData.evolution_chain.url) {
+                        xhrJson(spData.evolution_chain.url, function (evoErr, evoData) {
+                            if (seq !== fetchSeq) return;
+                            if (!evoErr && evoData && evoData.chain) {
+                                renderEvo(evoData.chain);
+                            } else {
+                                document.getElementById('poke-evo').innerText = 'Keine Entwicklung';
+                            }
+                        });
+                    } else {
+                        document.getElementById('poke-evo').innerText = 'Keine Entwicklung';
+                    }
+                });
+            });
+        }
+
+        function playCry() {
+            var statusEl = document.getElementById('cry-btn');
+            if (!cryUrls.length) return;
+            var idx = 0;
+            function tryNext() {
+                if (idx >= cryUrls.length) {
+                    if (statusEl) statusEl.innerText = '🔇';
+                    return;
+                }
+                var url = cryUrls[idx++];
+                try {
+                    var audio = new Audio();
+                    audio.preload = 'none';
+                    audio.src = url;
+                    audio.onerror = function () { tryNext(); };
+                    var p = audio.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(function () { tryNext(); });
+                    }
+                    if (statusEl) statusEl.innerText = '🔊';
+                } catch (e) {
+                    tryNext();
+                }
+            }
+            tryNext();
+        }
+
+        function setView(mode) {
+            viewMode = mode;
+            document.getElementById('detail-view').style.display = mode === 'detail' ? 'block' : 'none';
+            document.getElementById('list-view').style.display = mode === 'list' ? 'block' : 'none';
+            document.getElementById('filter-page').style.display = mode === 'filter' ? 'block' : 'none';
+            document.getElementById('toggle-btn').innerText = mode === 'detail' ? '📜 LISTE' : '📺 DETAIL';
+            document.getElementById('screen-scroll').scrollTop = 0;
+        }
+
+        function toggleView() {
+            if (viewMode === 'detail') {
+                setView('list');
+                ensureCatalogAndFilter();
+            } else {
+                setView('detail');
+            }
+        }
+
+        function openFilterPage() {
+            syncFilters();
+            setView('filter');
+        }
+
+        function applyFilters() {
+            setView('list');
+            ensureCatalogAndFilter();
+        }
+
+        function resetFilters() {
+            selectedType = '';
+            selectedRegion = '';
+            selectedGen = '';
+            syncFilters();
+            applyFilters();
+        }
+
+        function buildFilters() {
+            var tHtml = '<div class="picto-tile" data-t="" onclick="pickType(\'\')"><span class="picto-icon">💠</span>Alle</div>';
+            for (var k in typeLabels) {
+                if (typeLabels.hasOwnProperty(k)) {
+                    var tObj = typeLabels[k];
+                    tHtml += '<div class="picto-tile" data-t="' + k + '" onclick="pickType(\'' + k + '\')"><span class="picto-icon">' + tObj.icon + '</span>' + tObj.label + '</div>';
+                }
+            }
+            document.getElementById('type-grid').innerHTML = tHtml;
+
+            var rHtml = '<div class="picto-tile" data-r="" onclick="pickRegion(\'\')"><span class="picto-icon">🌍</span>Alle</div>';
+            for (var i = 0; i < regions.length; i++) {
+                var rObj = regions[i];
+                rHtml += '<div class="picto-tile" data-r="' + rObj.key + '" onclick="pickRegion(\'' + rObj.key + '\')"><span class="picto-icon">' + rObj.icon + '</span>' + rObj.label + '</div>';
+            }
+            document.getElementById('region-grid').innerHTML = rHtml;
+
+            var gHtml = '<div class="picto-tile" data-g="" onclick="pickGen(\'\')"><span class="picto-icon">ALL</span>Alle</div>';
+            for (var g = 1; g <= 9; g++) {
+                gHtml += '<div class="picto-tile" data-g="' + g + '" onclick="pickGen(\'' + g + '\')"><span class="picto-icon">' + gens[g].r + '</span>Gen ' + gens[g].r + '</div>';
+            }
+            document.getElementById('gen-grid').innerHTML = gHtml;
+            syncFilters();
+        }
+
+        function pickType(v) { selectedType = v; syncFilters(); }
+        function pickRegion(v) { selectedRegion = v; syncFilters(); }
+        function pickGen(v) { selectedGen = v; syncFilters(); }
+
+        function syncFilters() {
+            var tiles = document.getElementsByClassName('picto-tile');
+            for (var i = 0; i < tiles.length; i++) {
+                var el = tiles[i];
+                var active = false;
+                if (el.hasAttribute('data-t')) active = el.getAttribute('data-t') === selectedType;
+                else if (el.hasAttribute('data-r')) active = el.getAttribute('data-r') === selectedRegion;
+                else if (el.hasAttribute('data-g')) active = el.getAttribute('data-g') === selectedGen;
+                el.className = active ? 'picto-tile selected' : 'picto-tile';
+            }
+        }
+
+        function ensureCatalogAndFilter() {
+            if (!catalogData) {
+                loadCatalog(function () {
+                    ensureTypeAndRender();
+                });
+            } else {
+                ensureTypeAndRender();
+            }
+        }
+
+        function ensureTypeAndRender() {
+            if (!selectedType || typeIdCache[selectedType]) {
+                renderList();
+                return;
+            }
+            document.getElementById('filter-summary').innerText = 'Lade Typ...';
+            xhrJson('https://pokeapi.co/api/v2/type/' + selectedType, function (err, tData) {
+                var setMap = {};
+                if (!err && tData && tData.pokemon) {
+                    for (var i = 0; i < tData.pokemon.length; i++) {
+                        var pObj = tData.pokemon[i].pokemon;
+                        var pid = pObj ? idFromUrl(pObj.url) : NaN;
+                        if (pid >= 1 && pid <= MAX_POKEMON) {
+                            setMap[pid] = true;
+                        }
+                    }
+                }
+                typeIdCache[selectedType] = setMap;
+                renderList();
+            });
+        }
+
+        function loadCatalog(done) {
+            document.getElementById('filter-summary').innerText = 'Lade 1025...';
+            xhrJson('https://pokeapi.co/api/v2/pokemon?limit=' + MAX_POKEMON + '&offset=0', function (err, data) {
+                if (err || !data || !data.results) {
+                    document.getElementById('filter-summary').innerText = 'Fehler';
+                    return;
+                }
+                var entries = [];
+                for (var i = 0; i < data.results.length; i++) {
+                    var item = data.results[i];
+                    var pid = idFromUrl(item.url);
+                    if (isNaN(pid)) pid = i + 1;
+                    if (pid >= 1 && pid <= MAX_POKEMON) {
+                        var g = getGen(pid);
+                        var gm = gens[g] || { regKey: '', regName: '' };
+                        entries.push({
+                            id: pid,
+                            name: (item.name || '').replace(/-/g, ' '),
+                            gen: g,
+                            regKey: gm.regKey
+                        });
+                    }
+                }
+                entries.sort(function (a, b) { return a.id - b.id; });
+                catalogData = entries;
+                if (typeof done === 'function') done();
+                else renderList();
+            });
+        }
+
+        function renderList() {
+            if (!catalogData) return;
+            var typeMap = selectedType ? (typeIdCache[selectedType] || {}) : null;
+            var filtered = [];
+            for (var i = 0; i < catalogData.length; i++) {
+                var e = catalogData[i];
+                if (typeMap && !typeMap[e.id]) continue;
+                if (selectedRegion && e.regKey !== selectedRegion) continue;
+                if (selectedGen && String(e.gen) !== String(selectedGen)) continue;
+                filtered.push(e);
+            }
+
+            var parts = [];
+            if (selectedType && typeLabels[selectedType]) parts.push(typeLabels[selectedType].label);
+            for (var r = 0; r < regions.length; r++) {
+                if (regions[r].key === selectedRegion) {
+                    parts.push(regions[r].label);
+                    break;
+                }
+            }
+            if (selectedGen && gens[selectedGen]) parts.push('Gen ' + gens[selectedGen].r);
+
+            var labelText = parts.length ? ' (' + parts.join(' + ') + ')' : '';
+            document.getElementById('filter-summary').innerText = filtered.length + ' Treffer' + labelText;
+
+            var html = '';
+            for (var j = 0; j < filtered.length; j++) {
+                var item = filtered[j];
+                var badgeHtml = '';
+                if (selectedType && typeLabels[selectedType]) {
+                    badgeHtml = '<span class="badge type-' + selectedType + '">' + typeLabels[selectedType].icon + ' ' + typeLabels[selectedType].label + '</span> ';
+                }
+                html += '<div class="list-item" onclick="goToPokemon(' + item.id + ')">';
+                html += '<div class="list-left">';
+                html += '<img class="list-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + item.id + '.png" alt="#' + item.id + '">';
+                html += '<span>#' + pad3(item.id) + ' ' + item.name + '</span>';
+                html += '</div>';
+                html += '<span class="list-right">' + badgeHtml + 'Gen ' + (gens[item.gen] ? gens[item.gen].r : '?') + '</span>';
+                html += '</div>';
+            }
+            document.getElementById('list-scroll').innerHTML = html || '<div>Keine Treffer.</div>';
+        }
+
+        function goToPokemon(id) {
+            currentId = id;
+            setView('detail');
+            fetchPokemon(currentId);
+        }
+
+        function nextPokemon() {
+            currentId = currentId >= MAX_POKEMON ? 1 : currentId + 1;
+            setView('detail');
+            fetchPokemon(currentId);
+        }
+
+        function prevPokemon() {
+            currentId = currentId <= 1 ? MAX_POKEMON : currentId - 1;
+            setView('detail');
+            fetchPokemon(currentId);
+        }
+
+        function randomPokemon() {
+            currentId = Math.floor(Math.random() * MAX_POKEMON) + 1;
+            setView('detail');
+            fetchPokemon(currentId);
+        }
+
+        buildFilters();
+        fetchPokemon(currentId);
+    </script>
+</body>
+</html>
